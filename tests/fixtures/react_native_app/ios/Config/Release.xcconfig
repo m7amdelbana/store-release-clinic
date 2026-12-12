@@ -1,0 +1,2 @@
+// Shared release settings
+IPHONEOS_DEPLOYMENT_TARGET = 15.1

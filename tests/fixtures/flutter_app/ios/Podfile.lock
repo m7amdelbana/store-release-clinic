@@ -1,0 +1,10 @@
+PODS:
+  - Flutter (1.0.0)
+  - geolocator_apple (1.2.0):
+    - Flutter
+  - GoogleSignIn (7.1.0):
+    - AppAuth (< 2.0, >= 1.7.3)
+  - image_picker_ios (0.0.1):
+    - Flutter
+
+COCOAPODS: 1.16.2

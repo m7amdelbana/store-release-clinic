@@ -1,0 +1,12 @@
+{
+  "name": "trail-buddy",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "expo": "~53.0.20",
+    "expo-camera": "~16.1.11",
+    "expo-location": "~18.1.6",
+    "react": "19.0.0",
+    "react-native": "0.79.5"
+  }
+}

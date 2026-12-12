@@ -1,0 +1,14 @@
+{
+  "name": "BikeShare",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "react": "18.3.1",
+    "react-native": "0.76.5",
+    "react-native-image-picker": "^7.1.2",
+    "react-native-iap": "^12.15.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

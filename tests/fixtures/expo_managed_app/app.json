@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Trail Buddy",
+    "slug": "trail-buddy",
+    "version": "1.0.0",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "app.trailbuddy",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "app.trailbuddy",
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_BACKGROUND_LOCATION"]
+    },
+    "plugins": [
+      "expo-camera",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
+        }
+      ]
+    ]
+  }
+}
