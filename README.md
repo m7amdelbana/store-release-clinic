@@ -1,19 +1,32 @@
+<div align="center">
+
 # Store release clinic
 
-Find the App Store and Google Play rejections in your repository before a reviewer does.
+**Find the App Store and Google Play rejections in your repository before a reviewer does.**
 
-Store release clinic is an agent skill for Claude Code, Cursor and GitHub Copilot. Run it in an iOS or
-Android app's repository before you submit. It lists what App Review or Google Play review is likely
-to reject, ranked by risk, with the rule behind each item, the file and line, and the fix. Then it
-drafts what you have to type into App Store Connect and Play Console yourself, and gives you a
-pre-submit checklist.
+[![Tests](https://github.com/m7amdelbana/store-release-clinic/actions/workflows/tests.yml/badge.svg)](https://github.com/m7amdelbana/store-release-clinic/actions/workflows/tests.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](scripts/clinic.py)
+[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-1FA855)](scripts/clinic.py)
+[![Network: none](https://img.shields.io/badge/network-none-1FA855)](#your-code-stays-on-your-machine)
+[![Rules checked 2026-12-12](https://img.shields.io/badge/rules%20checked-2026--12--12-131316)](reference/guidelines.md)
 
-**iOS · Android · Flutter · React Native · Expo** · Python 3.9+, standard library only · no network,
-nothing uploaded · rules checked on **12 December 2026**
+**iOS · Android · Flutter · React Native · Expo** for **Claude Code · Cursor · GitHub Copilot**
 
 [Quick start](#quick-start) · [What it checks](#what-it-checks) · [Reading the report](#reading-the-report) ·
-[Install](#install) · [Usage](#usage) · [Example report](#example-report) · [FAQ](#faq) ·
-[Updating the rules](#updating-the-rules)
+[Install](#install) · [Usage](#usage) · [How it compares](#how-it-compares) · [FAQ](#faq) ·
+[Contributing](#contributing)
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/report-dark.png">
+  <img src="docs/report-light.png" alt="An audit report for a sample iOS app: 6 High, 12 Medium and 3 Low findings, each with the file and line, the reason, the fix and the App Review guideline it comes from">
+</picture>
+
+Store release clinic is an agent skill. Run it in an iOS or Android app's repository before you
+submit. It lists what App Review or Google Play review is likely to reject, ranked by risk, with the
+rule behind each item, the file and line, and the fix. Then it drafts what you have to type into App
+Store Connect and Play Console yourself, and gives you a pre-submit checklist.
 
 ## Why
 
@@ -238,6 +251,25 @@ Found in your code: 8 high, 6 medium, 4 low. To check yourself: 3.
 The report goes on with the rest of the findings, a "Check these yourself" section for questions the
 code can't settle, links to open by hand, and what wasn't checked.
 
+## How it compares
+
+Each store has its own checks, but they run after you upload a build, and each one sees only its own
+store.
+
+| | Store release clinic | App Store Connect after upload | Play pre-launch report | A manual checklist |
+|---|:---:|:---:|:---:|:---:|
+| Runs before you build or upload | ✅ | ❌ | ❌ | ✅ |
+| Both stores in one pass | ✅ | ❌ | ❌ | depends |
+| Points at the file and line | ✅ | ❌ | ❌ | ❌ |
+| Names the guideline or policy | ✅ | sometimes | sometimes | depends |
+| Safe fixes with a diff you approve | ✅ | ❌ | ❌ | ❌ |
+| Drafts review notes and privacy answers | ✅ | ❌ | ❌ | ❌ |
+| Runs the app on real devices | ❌ | ❌ | ✅ | ❌ |
+| Human judgment | through your agent | ✅ (App Review) | ❌ | ✅ |
+
+It doesn't replace those checks. Run it first, so that what they find is only what static reading
+can't see.
+
 ## Project setups it understands
 
 - **Native iOS:** Swift and Objective-C, several targets and build configurations, Info.plist values
@@ -346,6 +378,37 @@ scripts/clinic.py         the checks (one file, Python 3.9+, standard library on
 reference/guidelines.md   every rule, limit and source, with the date it was checked
 examples/                 small iOS and Android apps, one with problems and one clean
 tests/                    unit tests and Flutter, React Native and Expo fixtures
+docs/                     the images in this README
 ```
+
+## Contributing
+
+Issues and pull requests are welcome, especially:
+
+- **A false alarm or a missed rejection.** Open an issue with the finding id, the rule you think
+  applies and a minimal snippet that shows it. A rejection message from App Review or Play helps most.
+- **A rule that changed.** Link the official page that changed. Rules only go in with a source.
+- **A new check.** Add it to `scripts/clinic.py` and `reference/guidelines.md` together, with a case in
+  the samples or fixtures and the expected finding in `tests/test_audit.py`.
+
+Keep `clinic.py` a single file with no dependencies and no network access, and run
+`python3 -m unittest` before you open a pull request. CI runs the tests on macOS and Ubuntu with
+Python 3.9 and 3.13.
+
+## Author
+
+<div align="center">
+
+**Mohamed Elbana**<br>
+Software Engineer
+
+[![Email](https://img.shields.io/badge/Email-m7amdelbana%40gmail.com-131316?logo=gmail&logoColor=white)](mailto:m7amdelbana@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-m7amdelbana-0A66C2?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMuNiA4LjZoMy43VjIwLjRIMy42ek01LjQ1IDIuNmEyLjE1IDIuMTUgMCAxIDEgMCA0LjMgMi4xNSAyLjE1IDAgMCAxIDAtNC4zek05LjYgOC42aDMuNTV2MS42MmguMDVjLjUtLjk0IDEuNy0xLjkzIDMuNS0xLjkzIDMuNzUgMCA0LjQ0IDIuNDcgNC40NCA1LjY4djYuNDNoLTMuN3YtNS43YzAtMS4zNi0uMDMtMy4xMS0xLjktMy4xMS0xLjkgMC0yLjE5IDEuNDgtMi4xOSAzLjAxdjUuOEg5LjZ6Ii8%2BPC9zdmc%2BCg%3D%3D)](https://www.linkedin.com/in/m7amdelbana/)
+[![GitHub](https://img.shields.io/badge/GitHub-m7amdelbana-181717?logo=github&logoColor=white)](https://github.com/m7amdelbana)
+[![Phone](https://img.shields.io/badge/Phone-%2B20%20114%20933%206618-1FA855?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOC41IDEuNWg3YTIuNSAyLjUgMCAwIDEgMi41IDIuNXYxNmEyLjUgMi41IDAgMCAxLTIuNSAyLjVoLTdBMi41IDIuNSAwIDAgMSA2IDIwVjRhMi41IDIuNSAwIDAgMSAyLjUtMi41ek04IDQuNXYxM2g4di0xM3pNMTAuNSAxOS4yaDN2MS40aC0zeiIvPjwvc3ZnPgo%3D)](tel:+201149336618)
+
+If it saves you a rejection, a ⭐ helps other developers find it.
+
+</div>
 
 Version 1.0.0 · rules checked on 12 December 2026
