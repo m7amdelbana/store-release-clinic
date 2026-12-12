@@ -392,8 +392,8 @@ Issues and pull requests are welcome, especially:
   the samples or fixtures and the expected finding in `tests/test_audit.py`.
 
 Keep `clinic.py` a single file with no dependencies and no network access, and run
-`python3 -m unittest` before you open a pull request. CI runs the tests on macOS and Ubuntu with
-Python 3.9 and 3.13.
+`python3 -m unittest` before you open a pull request. CI runs the tests on macOS with Python 3.9 and
+3.13, and on Ubuntu with 3.13.
 
 ## Author
 
