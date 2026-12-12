@@ -1,0 +1,22 @@
+PODS:
+  - Alamofire (5.8.1)
+  - AppAuth (1.7.5):
+    - AppAuth/Core (= 1.7.5)
+  - AppAuth/Core (1.7.5)
+  - Google-Mobile-Ads-SDK (11.13.0):
+    - GoogleUserMessagingPlatform (>= 1.1)
+  - GoogleSignIn (7.0.1):
+    - AppAuth (< 2.0, >= 1.7.3)
+  - GoogleUserMessagingPlatform (2.7.0)
+
+DEPENDENCIES:
+  - Alamofire (~> 5.8)
+  - Google-Mobile-Ads-SDK
+  - GoogleSignIn
+
+SPEC CHECKSUMS:
+  Alamofire: 0000000000000000000000000000000000000000
+
+PODFILE CHECKSUM: 0000000000000000000000000000000000000000
+
+COCOAPODS: 1.16.2

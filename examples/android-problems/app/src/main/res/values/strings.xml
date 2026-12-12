@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Trailmark</string>
+    <string name="privacy_url">http://trailmark-notes.app/privacy.pdf</string>
+    <string name="about_body">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</string>
+</resources>
